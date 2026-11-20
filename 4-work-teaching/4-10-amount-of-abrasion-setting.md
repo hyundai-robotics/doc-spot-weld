@@ -1,7 +1,7 @@
 ﻿# 4.10 Spot system variables
 
 
-Some setting values can be accessed and controlled using spot system variables. These variables store the clearance values for each condition, individual wear values for the moving and fixed electrodes, and the total wear amount. As shown in the illustration below, you can read or modify these values by using variable assignment statements in the command window. 
+Some setting values and welding status information can be accessed using spot system variables. These variables provide clearance values for each condition, moving and fixed tip wear amounts and total wear amounts for each gun, and completed weld counts. As shown in the illustration below, you can read the values or change them using assignment statements in the command window. However, the total wear amount is read-only.
 
 <p align="center">
  <img src="../_assets/image_93_eng.PNG" width="70%"></img>
@@ -13,11 +13,24 @@ Some setting values can be accessed and controlled using spot system variables. 
 
 |category	|system variable	|content|
 |:--:	|:--:	|:--:|
-|welding condition|_spotcnd[#].fixed_tip_clearance|	fixed tip clearance value of the conditon nuymber(#)|
-|welding condition|_spotcnd[#].moving_tip_clearance|moving tip clearance value of the conditon nuymber(#)|
-|welding gun|_spotgun[#].fixed_tip_consump|	fixed tip consumption fo the gun number(#)|
-|welding gun|_spotgun[#].moving_tip_consump|	moving tip consumption fo the gun number(#)|
-|welding gun|_spotgun[#].total_tip_consump|	total consumption fo the gun number(#)|
+|welding condition|`_spot_cnd[#].fixed_tip_clearance`|Fixed tip clearance value for condition number (#)|
+|welding condition|`_spot_cnd[#].moving_tip_clearance`|Moving tip clearance value for condition number (#)|
+|welding gun|`_spot_gun[#].fixed_tip_consump`|Fixed tip wear amount for gun number (#)|
+|welding gun|`_spot_gun[#].moving_tip_consump`|Moving tip wear amount for gun number (#)|
+|welding gun|`_spot_gun[#].total_tip_consump`|Total tip wear amount for gun number (#) (read-only)|
+|welding gun|`_spot_gun[#].weld_count`|Number of completed welds for gun number (#) (read/write)<br>(Supported from V70.04-03)|
+
+
+### Compatibility with previous names
+
+The previous names `_spotcnd` and `_spotgun` can still be used as aliases for `_spot_cnd` and `_spot_gun`, respectively. Both names access the same data, so variable names in existing programs do not need to be changed.
+
+```python
+     var clearance=_spot_cnd[1].fixed_tip_clearance
+     var wear=_spot_gun[1].fixed_tip_consump
+     var count=_spot_gun[1].weld_count
+     _spot_gun[1].weld_count=0
+```
 
 <br>
 

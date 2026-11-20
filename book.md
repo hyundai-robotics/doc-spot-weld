@@ -1803,28 +1803,46 @@ S12   move L, ...                    # Robot movement
 [__SOURCE](4-work-teaching/4-9-spot-weld-calculation.md)
 # 4.9 Calculation of spots in spot welding
 
-The function for storing spot welding point counts is provided by the built-in PLC. The PLC stores the number of welding points for initialization, power-on, the previous cycle, and the current cycle, respectively, and the user can reset these values manually.
+`_spot_gun[gun number].weld_count` is a system variable for reading or setting the number of completed welds for the gun. <br>
+It can be used to compare the completed weld count in a work section with the expected count. <br>
+Supported from V70.04-03.
 
-For more details, refer to "[3.4.3 S Relay - OP_TIME](https://hrbook-hrc.web.app/#/view/doc-hi6-embedded-plc/en/3-relay/4-sw-relay/3-slot-op-time?cont_model=${cont_model})" in the Built-in PLC Manual.
+### Syntax
 
+```python
+     var count=_spot_gun[1].weld_count
+     _spot_gun[1].weld_count=0
+```
 
-<p align="center">
- <img src="../_assets/image_94_eng.PNG" width="70%"></img>
- <em><p align="center">Figure 4.22 Spot count</p></em>
-</p>
+Gun numbers start from 1.
 
-</br>
+### Notes
 
-{% hint style="warning" %}
-The spot command executed in the sub task will not be calculated.
-{% endhint %}
+- The counter increments by 1 when welding is determined to be complete for the gun. When multiple guns are used, each gun's completed weld count increments separately.
+- Tip dressing and servo gun automatic setting operations are not counted as welds.
+- The counters for all guns are automatically reset to 0 at the start of a cycle.
+- The counters are saved and restored as part of the spot welding power-failure backup data in `spot_weld_bkup.json`.
 
+### Sample
+
+In the following example, the expected number of welds in a completed work section is 34. Execute the comparison after the last weld has finished and before the next cycle starts or the counter is reset.
+
+```python
+     if (_spot_gun[1].weld_count != 34)
+         var backup_result=auto_backup()
+         if (backup_result != 0)
+             print "Automatic backup request failed: ",backup_result
+         endif
+     endif
+```
+
+`auto_backup()` returns the result of the request without waiting for the backup to finish. A return value of 0 means that the request was accepted, not that the backup has finished. For details, refer to [auto_backup in the HRScript Manual](https://hrbook-hrc.web.app/#/view/doc-hrscript/en/10-etc/2-func/7-auto_backup?cont_model=${cont_model}).
 
 [__SOURCE](4-work-teaching/4-10-amount-of-abrasion-setting.md)
 # 4.10 Spot system variables
 
 
-Some setting values can be accessed and controlled using spot system variables. These variables store the clearance values for each condition, individual wear values for the moving and fixed electrodes, and the total wear amount. As shown in the illustration below, you can read or modify these values by using variable assignment statements in the command window. 
+Some setting values and welding status information can be accessed using spot system variables. These variables provide clearance values for each condition, moving and fixed tip wear amounts and total wear amounts for each gun, and completed weld counts. As shown in the illustration below, you can read the values or change them using assignment statements in the command window. However, the total wear amount is read-only.
 
 <p align="center">
  <img src="../_assets/image_93_eng.PNG" width="70%"></img>
@@ -1836,11 +1854,24 @@ Some setting values can be accessed and controlled using spot system variables. 
 
 |category	|system variable	|content|
 |:--:	|:--:	|:--:|
-|welding condition|_spotcnd[#].fixed_tip_clearance|	fixed tip clearance value of the conditon nuymber(#)|
-|welding condition|_spotcnd[#].moving_tip_clearance|moving tip clearance value of the conditon nuymber(#)|
-|welding gun|_spotgun[#].fixed_tip_consump|	fixed tip consumption fo the gun number(#)|
-|welding gun|_spotgun[#].moving_tip_consump|	moving tip consumption fo the gun number(#)|
-|welding gun|_spotgun[#].total_tip_consump|	total consumption fo the gun number(#)|
+|welding condition|`_spot_cnd[#].fixed_tip_clearance`|Fixed tip clearance value for condition number (#)|
+|welding condition|`_spot_cnd[#].moving_tip_clearance`|Moving tip clearance value for condition number (#)|
+|welding gun|`_spot_gun[#].fixed_tip_consump`|Fixed tip wear amount for gun number (#)|
+|welding gun|`_spot_gun[#].moving_tip_consump`|Moving tip wear amount for gun number (#)|
+|welding gun|`_spot_gun[#].total_tip_consump`|Total tip wear amount for gun number (#) (read-only)|
+|welding gun|`_spot_gun[#].weld_count`|Number of completed welds for gun number (#) (read/write)<br>(Supported from V70.04-03)|
+
+
+### Compatibility with previous names
+
+The previous names `_spotcnd` and `_spotgun` can still be used as aliases for `_spot_cnd` and `_spot_gun`, respectively. Both names access the same data, so variable names in existing programs do not need to be changed.
+
+```python
+     var clearance=_spot_cnd[1].fixed_tip_clearance
+     var wear=_spot_gun[1].fixed_tip_consump
+     var count=_spot_gun[1].weld_count
+     _spot_gun[1].weld_count=0
+```
 
 <br>
 

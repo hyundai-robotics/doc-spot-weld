@@ -1,4 +1,4 @@
-﻿#### 6.2.1.1 특성정보 가져오기
+﻿#### 6.2.1.1 설정 파일 가져오기
 
 
 
@@ -6,7 +6,7 @@
 
 <p align=center>
 <img src="../../../_assets/6_5.png" width="70%"></img>
-<em><p align="center">그림 6.5 특성정보 가져오기 화면</p></em>
+<em><p align="center">그림 6.5 설정 파일 가져오기 화면</p></em>
 </p>
 
 

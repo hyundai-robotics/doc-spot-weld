@@ -9,4 +9,6 @@
 
 <br>
 
-This function is used to synchronize the welder's time with the robot controller by transferring the controller's current time to the welder.
+**6: Time set-up** sends the robot controller's current time to the selected **OBARA** welder. It does not change the controller or TP clock.
+
+Select welder 1–4. **[OK]** is available only when the configured manufacturer is confirmed as OBARA. For other manufacturers, the screen shows the OBARA-only message in the selected TP language. If the manufacturer cannot be verified, the operation stays disabled.

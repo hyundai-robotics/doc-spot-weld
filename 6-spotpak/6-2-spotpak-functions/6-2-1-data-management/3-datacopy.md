@@ -10,7 +10,9 @@
 <br>
 
 
-The Data Copy function allows you to copy the data of one welder to another welder.
-Additionally, by using the Use Saved Data checkbox, you can copy data that has been stored in the controller through the Data Backup function.
+Data Copy writes **PROGRAM** data to the destination welder. It does not copy **MONITOR** data.
 
-Only PROGRAM data is copied through the Data Copy function; MONITOR data is not included.
+- **Welder-to-welder copy:** Select different source and destination welders.
+- **Restore a backup:** Select **[To use the stored data]**. You can restore the backup to the same welder number.
+
+Select **[OK] within the page** to open the confirmation. When idle, the TP's bottom **[OK]** closes the page. The source data and destination compatibility and ranges are checked before writing. If you stop the operation or an error occurs after writing begins, completed changes are not rolled back. Check the result before trying again.

@@ -11,5 +11,11 @@
 <br>
 
 
-The Series Copy function is used when you want to copy only the data that contains group (series) information.
-From the programs shown in the screen, you can select the desired items and specify both the target welder and the group range to be copied.
+Series Copy copies one source schedule to a range of schedules on the destination welder for the selected programs.
+
+1. Select at least one program to copy.
+2. Enter the source welder and schedule number.
+3. Enter the destination welder and the first and last destination schedule numbers.
+4. Select **[OK]**, review the source and destination range in the confirmation, and confirm.
+
+Stopping or encountering an error does not undo changes already made.

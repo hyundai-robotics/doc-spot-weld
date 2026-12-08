@@ -9,4 +9,4 @@
 
 <br>
 
-The Initialization menu is used when you need to reset the status of the welder.
+Initialization resets the selected welder. Check the welder number, select **[OK] within the page**, and confirm. When idle, the TP's bottom **[OK]** closes the page without resetting the welder.

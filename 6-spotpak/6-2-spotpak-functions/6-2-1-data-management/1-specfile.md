@@ -11,19 +11,16 @@
 
 <br>
 
-The characteristic data is essential information that must be prepared in advance in order to use the welder interface functions.
-It contains the structure of the welder's configuration data, menu composition, and other necessary elements.
-All functions of the welder interface require this characteristic data.
+Use **1: Spec file fetch** to import the welder's characteristic data. It defines program and monitoring fields, valid ranges, and welder error descriptions.
 
 <br>
 
 The functions of each part of the screen shown in Figure 6.5 are as follows:
-- ① Welder Status: Indicates the ON/OFF-LINE status of the welder.
-Red indicates ON-LINE, and black indicates OFF-LINE.
+- ① Welder Status: Red indicates online; gray indicates offline. The last known indication may remain visible if the status cannot be refreshed. An online welder may still fail to respond to an individual read.
 
 - ② Welder selection: Select the number of the welder from which the characteristic data will be downloaded.
 
-- ③ Characteristic Data: Displays characteristics related to the current welder using the downloaded characteristic data.
+- ③ Characteristic Data: Shows the file already stored on the controller, not the result of a new download.
+- ④ **[Download]**: Opens a confirmation for the selected welder. The file is updated only after the data has been read and validated. A failed or stopped download leaves the previous file intact.
 
-- ④ `[Download]` Button: Downloads the characteristic data of the welder specified in [Select Welder Number].
-When the download is completed successfully, a message saying "Characteristic data has been saved." will appear.
+When the specification offers Korean and English item names, the selected language is used when fetching the file. To store item names in the other language, change the display language and fetch the file again.

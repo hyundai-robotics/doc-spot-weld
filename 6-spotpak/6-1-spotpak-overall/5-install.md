@@ -23,7 +23,9 @@ Please follow the procedure below to install the plug-in program.
 
  - 5. Reboot the controller.
 
- - 6. Navigate to: System > 5: Application Parameters > SPOTPAK
+ - 6. Navigate to: System > Application Parameters > Spot Welding > Welder Interface (SPOTPAK)
+
+When updating an existing installation, replace only the program files specified in the release instructions. Keep the site's characteristic files (`.NS` series), backups (`.ND` series), error signal settings (`fault_inputs.json`), and error history (`fault_history.json`) in `spotpak/WelderIF`. Do not delete the existing app folder or overwrite site data with files from another controller.
 
  <br>
 

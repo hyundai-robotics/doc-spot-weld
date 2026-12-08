@@ -11,10 +11,9 @@
 <br>
 
 
-The Data Backup function is used when you want to back up the welder's configuration data to the ${cont_model} controller.
-Enter the number of the welder from which the data will be retrieved, then press OK to start the backup.
-The process takes approximately 1 to 2 minutes.
-Once the backup is completed, a message will appear stating: "Data has been successfully backed up."
+Data Backup saves the welder's settings to the ${cont_model} controller. Enter the welder number, select **[OK] within the page**, and confirm the operation. The TP's bottom **[OK]** closes the page when idle; it does not start a backup.
+
+The backup file is updated only after all reads succeed. A failed or stopped backup leaves the previous file intact. The duration depends on the amount of data and communication conditions.
 
 The backed-up data can be effectively used in the following cases:
 

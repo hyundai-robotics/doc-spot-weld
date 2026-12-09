@@ -1,19 +1,10 @@
-﻿# 6. Spot-Pak
+# 6. SPOTPAK
 
-
-
-Spot-Pak is the name of Hyundai Robotics' integrated control system for spot welding.
-This manual describes the settings related to the interface between the welder and the robot controller, as well as TP (Teach Pendant) operations.
-
-<br>
+SPOTPAK lets you manage welder settings and view welding results and error history from the robot controller. This chapter explains how to set up the welder interface and use it from the TP (teach pendant).
 
 {% hint style="info" %}
- *Available from ${cont_model} V70.06 official release.
- *Currently supports three welders: Chowel, Obara, and Hyosung.
+- SPOTPAK is included starting with the official ${cont_model} V70.06 release. No separate installation is required.
+- SPOTPAK works with supported Chowel, OBARA, and Hyosung welder models.
 {% endhint %}
 
-<br>
-
-{% hint style="info" %}
- * If you want a Quick Start, please refer to [6.1.4 Operating Procedure](6-1-spotpak-overall/4-procedure.md).
-{% endhint %}
+For first-time setup, see [6.1.4 Operating Procedure](6-1-spotpak-overall/4-procedure.md).

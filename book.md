@@ -2437,84 +2437,53 @@ Assigns the signals related to spot welding and transfers their state to the out
   - This is a signal that is turned on when gun search starts upon the execution of the `gunsea`, `igunsea` or `egunsea` statement and turned off when the opening procedure starts.
     
 [__SOURCE](6-spotpak/README.md)
-# 6. Spot-Pak
+# 6. SPOTPAK
 
-
-
-Spot-Pak is the name of Hyundai Robotics' integrated control system for spot welding.
-This manual describes the settings related to the interface between the welder and the robot controller, as well as TP (Teach Pendant) operations.
-
-<br>
+SPOTPAK lets you manage welder settings and view welding results and error history from the robot controller. This chapter explains how to set up the welder interface and use it from the TP (teach pendant).
 
 {% hint style="info" %}
- *Available from ${cont_model} V60.28 official release.
- *Currently supports three welders: Chowel, Obara, and Hyosung.
+- SPOTPAK is included starting with the official ${cont_model} V70.06 release. No separate installation is required.
+- SPOTPAK works with supported Chowel, OBARA, and Hyosung welder models.
 {% endhint %}
 
-<br>
-
-{% hint style="info" %}
- * If you want a Quick Start, please refer to [6.1.4 Operating Procedure](6-1-spotpak-overall/4-procedure.md).
-{% endhint %}
+For first-time setup, see [6.1.4 Operating Procedure](6-1-spotpak-overall/4-procedure.md).
 
 [__SOURCE](6-spotpak/6-1-spotpak-overall/README.md)
-# 6.1 Overview of the Welder Interface
+## 6.1 Overview of the Welder Interface
 
-This function enables the robot controller to integrally control the spot welding timer through DeviceNet communication.
-The ${cont_model} controller and the spot welder share data with each other via DeviceNet.
+The welder interface connects the ${cont_model} robot controller and the spot welding timer over DeviceNet. The controller is the master and the timer is the slave.
 
-By combining the robot controller and the spot welding timer into a single integrated system, users can perform welding program editing and file management using the ${cont_model} Teach Pendant (TP).
+Use the TP to configure welding conditions, back up welder settings, and review welding results and error history. This section describes the supported functions, network setup, menu location, and first-time setup procedure.
 
-The robot controller performs the major functions that are normally handled through the welder's teaching box-such as welding schedule programming, stepper programming, weld result monitoring, and history file management-directly from the robot controller's Teaching Pendant.
+<p align="center"><img src="../../_assets/6_1.png" alt="Separate and integrated spot welding systems"></p>
+<p align="center"><em>Figure 6.1 (a) Spot welding system with a separate welder (b) Integrated spot welding system</em></p>
 
-In other words, the system provides a user interface that allows the robot Teach Pendant to perform the functions of the Teaching Box-the operation panel of a standalone welder. It also enables monitoring by displaying welding results, various signals, and the status of errors or faults.
-
-Communication between the robot controller and the timer uses DeviceNet.
-The robot controller is configured as the master, and the timer is configured as the slave.
-
-<p align="center"> <img src="../../_assets/6_1.png"> </p> <p align="center"><em>Figure 6.1 (a) Spot welding system with a separate welder (b) Integrated spot welding system</em></p>
 [__SOURCE](6-spotpak/6-1-spotpak-overall/1-features.md)
+### 6.1.1 Advantages and Features
 
-#### 6.1.1 Advantages and Features
+#### Advantages
 
-### Advantages
+- Operate the robot and welder and manage welder settings from the TP.
+- Use DeviceNet for communication and wiring between the robot controller and the welder.
+- Back up and restore welder settings and review error history for maintenance.
 
-- Easy connection with other peripheral devices, reducing overall system setup time (Short start-up time)
+#### Features
 
-- Use of DeviceNet reduces wiring requirements (Lower capital costs)
+- Connect up to four supported weld timers. When replacing a timer with another model, check compatibility, communication settings, and the corresponding spec file.
+- View and edit the settings available on the welder, including Common Program, Schedule Program, and Stepper Program.
+- View monitor data, the latest welding results, and the history of configured welder error inputs.
 
-- Reduced downtime
+Table 6.1 File types (`#` represents the welder number)
 
-- A single controller : the robot Teach Pendant for robot and welder operations
-
-### Features
-
-- Ensures reliable communication between the robot controller and the welder through the DeviceNet message method.
-
-- Supports connection of up to four welding timers (applicable to both servo guns and pneumatic guns).
-
-- No modification of the robot controller software is required even when the timer model is changed.
-
-- The robot controller can handle individual files such as welding schedules, common welding data, and stepper data.
-
-- Weld result data is managed by the controller, enabling sharing of error and abnormality history and allowing error analysis.
-
-- Welding quality can be improved by monitoring real-time weld results via the robot TP and modifying the schedule and stepper programs accordingly.
-
-<Br>
-
-Table 6.1 File Types and Descriptions
-
-|File Type |	File Name <br> (# = Timer No.)  |	Description  |
-|:--:|:--:|:--:|
-|Timer characteristic data |	ROBOT.NS# |	Stores timer-related information |
-|Welding program data	| ROBOT.ND# |	Stores various welding program data |
-
+| File type | File name | Description |
+| --- | --- | --- |
+| Welder spec file | `ROBOT.NS#` | Stores the welder's setting and monitoring fields, valid ranges, and error descriptions. |
+| Welder data backup | `ROBOT.ND#` | Stores program settings read from the welder. |
 
 [__SOURCE](6-spotpak/6-1-spotpak-overall/2-configure.md)
 ### 6.1.2 System Configuration
 
-The DeviceNet used in ${cont_model} is part of its industrial communication functionality and utilizes the CifX communication card manufactured by Hilscher.
+DeviceNet is part of the ${cont_model} industrial communication system and uses a Hilscher cifX communication card.
 
 
 <p align=center>
@@ -2527,94 +2496,62 @@ The DeviceNet used in ${cont_model} is part of its industrial communication func
 [__SOURCE](6-spotpak/6-1-spotpak-overall/3-menu.md)
 ### 6.1.3 Menu Structure
 
-The menu structure of the welder interface is dynamically configured according to the controller settings below.
-To access these menus, the communication settings must first be correctly configured.
+Open **System → Application Parameters → Spot Welding → Welder Interface (SPOTPAK)**. **3: Welder signal I/O** in the Spot Welding menu configures controller signals; it is separate from SPOTPAK. Set up the welder's DeviceNet communication first.
+
+| Menu | Functions |
+| --- | --- |
+| 1: Data Management | Spec file fetch, data backup, data copy, series copy, initialization, time setup |
+| 2: Data Setting/Monitoring | Program, monitoring, last welding info |
+| 3: Error History | Welder error history and F1 error signal address settings |
+
+Menu and button labels may vary by software version.
 
 <br>
 
 <p align=center>
 <img src="../../_assets/6_3_eng.png"></img>
-<em><p align="center">Figure 6.3 Menu Tree</p></em>
+<em><p align="center">Figure 6.3 SPOTPAK in the Spot Welding menu</p></em>
 </p>
 [__SOURCE](6-spotpak/6-1-spotpak-overall/4-procedure.md)
 ### 6.1.4 Operating Procedure
 
-Operation of the welder interface proceeds in the following order:
+With an official controller release that includes SPOTPAK, no separate installation is required. Set up the welder interface as follows:
 
-- Industrial communication configuration, starting with DeviceNet settings
+1. Configure **DeviceNet communication** between the robot controller and the welder. See the [Industrial Communication Manual](https://hrbook-hrc.web.app/#/view/doc-industrial-communication/en-${cont_model}/README?cont_model=${cont_model}) for details.
+2. In the controller's Spot Welding settings, configure the **welder interface** for the gun.
+3. Open **System → Application Parameters → Spot Welding → Welder Interface (SPOTPAK)**. In [Spec File Fetch](../6-2-spotpak-functions/6-2-1-data-management/1-specfile.md), check the welder's connection status and fetch its spec file.
+4. Use [Program](../6-2-spotpak-functions/6-2-2-data-setting-monitoring/1-program.md) to view or change welding settings. Stop robot and welding operations before changing settings.
+5. If needed, configure signals in the controller's **Welder signal I/O** menu and create the PLC and robot (JOB) programs according to the weld timer specifications.
 
-- Editing welding conditions on the welder
-
-- Configuring input/output signals on the Spot Welding Setup screen
-
-- Creating PLC programs according to the timer specifications
-
-- Creating robot programs (jobs)
-
-<br>
-
-<p align=center>
-<img src="../../_assets/6_4_eng.png"></img>
-<em><p align="center">Figure 6.4 Operation Flow</p></em>
-</p>
-
-
-
-
-
-{% hint style="info" %}
-
- * For industrial communication settings required for DeviceNet configuration, refer to [Industrial Communication Function Manual](https://hrbook-hrc.web.app/#/view/doc-industrial-communication/en-${cont_model}/README?cont_model=${cont_model})
-
-
-{% endhint %}
-
-
-
-
-
+To use welder error history, configure each welder's error input as described in [Error Detection and History](../6-3-spotpak-error/1-error-history.md).
 
 [__SOURCE](6-spotpak/6-1-spotpak-overall/5-install.md)
-### 6.1.5 Installation Method
+### 6.1.5 Official Release and Getting Started
 
-SPOTPAK is developed as a plug-in type application.
-The content displayed on the TP is written in HTML and JavaScript, and it communicates with a Python program that transfers the user's operation requests to the main program.
+SPOTPAK is included in the controller software starting with the official ${cont_model} V70.06 release. **You do not need to copy the plug-in from a USB drive or install it separately.**
 
-The provided software contains all the functions described in this manual, but it may be modified to meet user-specific requirements.
-Please follow the procedure below to install the plug-in program.
+On the TP, open **System → Application Parameters → Spot Welding → Welder Interface (SPOTPAK)**. For first-time communication and welder setup, see [6.1.4 Operating Procedure](4-procedure.md).
 
+When updating an existing controller, follow the release instructions. Preserve the site data in `spotpak/WelderIF`: spec files (`.NS` series), backups (`.ND` series), error signal addresses (`fault_inputs.json`), and error history (`fault_history.json`). Do not delete these files or overwrite them with files from another site.
 
-<br>
-
-
-
- [Installation Procedure]
-
- - 1. Save the "spotpak" plug-in program to a USB drive.
-
- - 2. Connect the USB drive to the TP.
-
- - 3. Navigate to: Service > 5: File Management > USB > 'spotpak' folder > Copy
-
- - 4. Go to: MAIN > apps > Paste
-
- - 5. Reboot the controller.
-
- - 6. Navigate to: System > 5: Application Parameters > SPOTPAK
-
- <br>
-
- {% hint style="info" %}  
-Currently, the "spotpak" folder is provided individually upon request by the spot function development team. However, once a plugin installation/distribution program is deployed on the website, users will be able to download it directly.
-
-When the development of this function is completed, a link to the relevant page will be provided.  
-{% endhint %}
 [__SOURCE](6-spotpak/6-2-spotpak-functions/README.md)
-# 6.2 Main Functions of the Welder Interface
+## 6.2 Main Functions of the Welder Interface
+
+Use SPOTPAK to manage welder settings and view welding results.
+
+- [Data Management](6-2-1-data-management/README.md): Fetch spec files, back up or copy welder data, initialize a welder, or set its clock.
+- [Data Setting/Monitoring](6-2-2-data-setting-monitoring/README.md): View and edit program settings and check monitor data and the latest welding results.
+
 [__SOURCE](6-spotpak/6-2-spotpak-functions/6-2-1-data-management/README.md)
 ### 6.2.1 Data Management
+
+Fetch welder spec files, back up or restore settings, or copy settings to another welder or range of schedules. This menu also provides welder initialization and time setup for OBARA welders.
+
+Stop robot and welding operations before importing a spec file, backing up or copying data, initializing a welder, or setting its clock. Do not run another welder data operation or an external diagnostic tool at the same time.
+
+If **[Request stop]** appears, you can request a stop. The current item and its verification may finish before the operation stops. Changes already applied by a copy are not rolled back.
 [__SOURCE](6-spotpak/6-2-spotpak-functions/6-2-1-data-management/1-specfile.md)
-### 6.2.1.1 Importing Characteristic Data
+#### 6.2.1.1 Spec File Fetch
 
 
 
@@ -2627,22 +2564,19 @@ When the development of this function is completed, a link to the relevant page 
 
 <br>
 
-The characteristic data is essential information that must be prepared in advance in order to use the welder interface functions.
-It contains the structure of the welder's configuration data, menu composition, and other necessary elements.
-All functions of the welder interface require this characteristic data.
+Use **1: Spec file fetch** to import the welder's characteristic data. It defines program and monitoring fields, valid ranges, and welder error descriptions.
 
 <br>
 
 The functions of each part of the screen shown in Figure 6.5 are as follows:
-- ① Welder Status: Indicates the ON/OFF-LINE status of the welder.
-Red indicates ON-LINE, and black indicates OFF-LINE.
+- ① Welder Status: Red indicates online; gray indicates offline. The last known indication may remain visible if the status cannot be refreshed. An online welder may still fail to respond to an individual read.
 
 - ② Welder selection: Select the number of the welder from which the characteristic data will be downloaded.
 
-- ③ Characteristic Data: Displays characteristics related to the current welder using the downloaded characteristic data.
+- ③ Characteristic Data: Shows the file already stored on the controller, not the result of a new download.
+- ④ **[Download]**: Opens a confirmation for the selected welder. The file is updated only after the data has been read and validated. A failed or stopped download leaves the previous file intact.
 
-- ④ `[Download]` Button: Downloads the characteristic data of the welder specified in [Select Welder Number].
-When the download is completed successfully, a message saying "Characteristic data has been saved." will appear.
+When the specification offers Korean and English item names, the selected language is used when fetching the file. To store item names in the other language, change the display language and fetch the file again.
 
 [__SOURCE](6-spotpak/6-2-spotpak-functions/6-2-1-data-management/2-backup.md)
 #### 6.2.1.2 Data Backup
@@ -2658,10 +2592,9 @@ When the download is completed successfully, a message saying "Characteristic da
 <br>
 
 
-The Data Backup function is used when you want to back up the welder's configuration data to the ${cont_model} controller.
-Enter the number of the welder from which the data will be retrieved, then press OK to start the backup.
-The process takes approximately 1 to 2 minutes.
-Once the backup is completed, a message will appear stating: "Data has been successfully backed up."
+Data Backup saves the welder's settings to the ${cont_model} controller. Enter the welder number, select **[OK] within the page**, and confirm the operation. The TP's bottom **[OK]** closes the page when idle; it does not start a backup.
+
+The backup file is updated only after all reads succeed. A failed or stopped backup leaves the previous file intact. The duration depends on the amount of data and communication conditions.
 
 The backed-up data can be effectively used in the following cases:
 
@@ -2683,10 +2616,12 @@ The backed-up data can be effectively used in the following cases:
 <br>
 
 
-The Data Copy function allows you to copy the data of one welder to another welder.
-Additionally, by using the Use Saved Data checkbox, you can copy data that has been stored in the controller through the Data Backup function.
+Data Copy writes **PROGRAM** data to the destination welder. It does not copy **MONITOR** data.
 
-Only PROGRAM data is copied through the Data Copy function; MONITOR data is not included.
+- **Welder-to-welder copy:** Select different source and destination welders.
+- **Restore a backup:** Select **[To use the stored data]**. You can restore the backup to the same welder number.
+
+Select **[OK] within the page** to open the confirmation. When idle, the TP's bottom **[OK]** closes the page. The source data and destination compatibility and ranges are checked before writing. If you stop the operation or an error occurs after writing begins, completed changes are not rolled back. Check the result before trying again.
 [__SOURCE](6-spotpak/6-2-spotpak-functions/6-2-1-data-management/4-sericopy.md)
 #### 6.2.1.4 Series Copy
 
@@ -2701,8 +2636,14 @@ Only PROGRAM data is copied through the Data Copy function; MONITOR data is not 
 <br>
 
 
-The Series Copy function is used when you want to copy only the data that contains group (series) information.
-From the programs shown in the screen, you can select the desired items and specify both the target welder and the group range to be copied.
+Series Copy copies one source schedule to a range of schedules on the destination welder for the selected programs.
+
+1. Select at least one program to copy.
+2. Enter the source welder and schedule number.
+3. Enter the destination welder and the first and last destination schedule numbers.
+4. Select **[OK]**, review the source and destination range in the confirmation, and confirm.
+
+Stopping or encountering an error does not undo changes already made.
 [__SOURCE](6-spotpak/6-2-spotpak-functions/6-2-1-data-management/5-initialize.md)
 #### 6.2.1.5 Initialization
 
@@ -2715,9 +2656,9 @@ From the programs shown in the screen, you can select the desired items and spec
 
 <br>
 
-The Initialization menu is used when you need to reset the status of the welder.
+Initialization resets the selected welder. Check the welder number, select **[OK] within the page**, and confirm. When idle, the TP's bottom **[OK]** closes the page without resetting the welder.
 [__SOURCE](6-spotpak/6-2-spotpak-functions/6-2-1-data-management/6-clock.md)
-#### 6.2.1.6 Time Synchronization
+#### 6.2.1.6 Time Set-up
 
 <br>
 
@@ -2728,158 +2669,124 @@ The Initialization menu is used when you need to reset the status of the welder.
 
 <br>
 
-This function is used to synchronize the welder's time with the robot controller by transferring the controller's current time to the welder.
+**6: Time set-up** sends the robot controller's current time to the selected **OBARA** welder. It does not change the controller or TP clock.
+
+Select welder 1–4. **[OK]** is available only when the configured manufacturer is confirmed as OBARA. For other manufacturers, the screen shows the OBARA-only message in the selected TP language. If the manufacturer cannot be verified, the operation stays disabled.
 [__SOURCE](6-spotpak/6-2-spotpak-functions/6-2-2-data-setting-monitoring/README.md)
-#### 6.2.2 Data Setup/Monitoring
-[__SOURCE](6-spotpak/6-2-spotpak-functions/6-2-2-data-setting-monitoring/1-progmon.md)
-#### 6.2.2.1 Program / Monitoring
+### 6.2.2 Data Setting/Monitoring
 
+Use this menu to edit welder settings or view welder data.
 
-<br>
+- **Program:** View or edit common and schedule-specific settings, and write a selected value to multiple schedules.
+- **Monitoring:** View welder monitor data.
+- **Last welding info:** View the welder's latest welding results.
 
-<p align=center>
-<img src="../../../_assets/6_11_eng.png" width="70%"></img>
-<em><p align="center">Figure 6.11 Program Class</p></em>
-</p>
+[__SOURCE](6-spotpak/6-2-spotpak-functions/6-2-2-data-setting-monitoring/1-program.md)
+#### 6.2.2.1 Program
 
-<br>
+In **[1: Program]**, select a welder and open a program such as Common Program or Schedule Program. Available programs and settings depend on the welder and its stored spec file.
 
-<br>
+<p align="center"><img src="../../../_assets/6_11_eng.png" width="70%" alt="Program selection screen"></p>
+<p align="center"><em>Figure 6.11 Program selection</em></p>
 
-<p align=center>
-<img src="../../../_assets/6_12_eng.png"  width="70%"></img>
-<em><p align="center">Figure 6.12 Monitoring Class</p></em>
-</p>
+To change a setting, select a row with a current value and choose **[Edit value]**. Check the allowed range and unit, enter the new value, and select **[Apply]**. Verify the target and value in the confirmation dialog.
 
-<br>
-The welder data is largely categorized into PROGRAM and MONITOR, and the contents within each menu may vary depending on the welder version.
-[__SOURCE](6-spotpak/6-2-spotpak-functions/6-2-2-data-setting-monitoring/2-siglesched.md)
-#### 6.2.2.2 Single Scheduled Program
+##### Single-schedule program
 
-<br>
+Some programs, such as Common Program, contain settings that apply across welding schedules. An edit applies to that program on the selected welder.
 
-<p align=center>
-<img src="../../../_assets/6_13_eng.png"  width="70%"></img>
-<em><p align="center">Figure 6.13 Single Scheduled Program</p></em>
-</p>
+<p align="center"><img src="../../../_assets/6_13_eng.png" width="70%" alt="Single-schedule program screen"></p>
+<p align="center"><em>Figure 6.12 Single-schedule program</em></p>
 
-<br>
+##### Multi-schedule program
 
-A single scheduled program refers to a program that is applied commonly to all welding conditions, similar to a COMMON PROGRAM.
-[__SOURCE](6-spotpak/6-2-spotpak-functions/6-2-2-data-setting-monitoring/3-multisched.md)
-#### 6.2.2.3 Multi-Scheduled Program
-<br>
+Use a multi-schedule program to view and set welding conditions by schedule. Select **[Inst No.]** to choose a schedule. **[Edit value]** applies only to the selected schedule.
 
-<p align=center>
-<img src="../../../_assets/6_14_eng.png"  width="70%"></img>
-<em><p align="center">Figure 6.14 Multi-Scheduled Program</p></em>
-</p>
+<p align="center"><img src="../../../_assets/6_14_eng.png" width="70%" alt="Multi-schedule program screen"></p>
+<p align="center"><em>Figure 6.13 Multi-schedule program</em></p>
 
-<br>
+##### Batch Data Write
 
-A multi-scheduled program refers to a program in which the user can select a specific series.
-In this case, the series can be selected using the `[Series Number]` button.
+Write a value for **one selected item** to multiple schedules on the target welder. This differs from [Series Copy](../6-2-1-data-management/4-sericopy.md), which copies the selected programs rather than a single item.
 
-If you want to copy a specific single data item to a desired range of series, you can use the `[Batch Write Data]` button to access the batch write menu.
-[__SOURCE](6-spotpak/6-2-spotpak-functions/6-2-2-data-setting-monitoring/4-batch.md)
-#### 6.2.2.4 Batch Write Data
+1. In a multi-schedule program, select the item row and choose **[Data batch write]**.
+2. Enter the value, target welder, first instance, and last instance.
+3. Select **[Apply]**, then verify the item, value, target welder, and schedule range in the confirmation dialog.
 
+If an error occurs or the operation is stopped, some schedules may already have changed. Read back the target settings before trying again.
 
+<p align="center"><img src="../../../_assets/6_15_eng.png" width="70%" alt="Batch data write screen"></p>
+<p align="center"><em>Figure 6.14 Batch data write</em></p>
 
+[__SOURCE](6-spotpak/6-2-spotpak-functions/6-2-2-data-setting-monitoring/2-monitor.md)
+#### 6.2.2.2 Monitoring
 
-<br>
+In **[2: Monitoring]**, select a welder and open a monitor such as Common Monitor or Schedule Monitor. The available monitors and items depend on the welder and its stored spec file.
 
-<p align=center>
-<img src="../../../_assets/6_15_eng.png"  width="70%"></img>
-<em><p align="center">Figure 6.15 Batch Write Data</p></em>
-</p>
+<p align="center"><img src="../../../_assets/6_12_eng.png" width="70%" alt="Monitor selection screen"></p>
+<p align="center"><em>Figure 6.15 Monitor selection</em></p>
 
-<br>
+Check each item's current value and unit in the table. For schedule-specific data, select **[Inst No.]** to choose a schedule. You cannot change values on this screen.
 
-You can copy the data of a specific row from a multi-schedued program to a selected series range of another welder.
+<p align="center"><img src="../../../_assets/6_spotpak_monitor_eng.png" width="70%" alt="Common Monitor data table"></p>
+<p align="center"><em>Figure 6.16 Viewing monitor data</em></p>
+
+[__SOURCE](6-spotpak/6-2-spotpak-functions/6-2-2-data-setting-monitoring/3-lastweld.md)
+#### 6.2.2.3 Last Welding Info
+
+Use **[3: Last welding info]** to view the welder's latest welding results. Select welder 1–4 from the **[Welder]** list above the table to see its items, values, and units. The available items depend on the welder and its spec file. This screen is read-only.
+
+<p align="center"><img src="../../../_assets/6_spotpak_lastweld_eng.png" width="70%" alt="Last welding info screen"></p>
+<p align="center"><em>Figure 6.17 Last welding info</em></p>
+
 [__SOURCE](6-spotpak/6-3-spotpak-error/README.md)
-# 6.3 Abnormalities and Errors
+## 6.3 SPOTPAK Errors
 
-<br>
+This section explains how to detect and review welder errors and what to do when a SPOTPAK operation displays an error message.
 
-  - Code: There is an error in the characteristic data file.
-  - Description: A problem has occurred with the stored characteristic data file.
-Please update the characteristic data through Data Management  --> Import Characteristic Data.
+- **Error Detection and History:** Configure error inputs and review errors reported by the welder.
+- **Error Messages and Troubleshooting:** Check the cause and recommended action when a SPOTPAK operation, such as fetching a spec file or copying data, does not complete.
 
+[__SOURCE](6-spotpak/6-3-spotpak-error/1-error-history.md)
+### 6.3.1 Error Detection and History
 
-<br>
- 
-   - Code: The value exceeds the allowable range. [Range]
-   - Description: The entered value is outside the permitted range.
-Please re-enter a value within the valid range.
+#### Configure error signal addresses
 
-<br>
+1. Open **Welder Interface (SPOTPAK) → 3: Error History**.
+2. Select **F1 [Error signal]** at the bottom of the TP screen.
+3. Enter the FB block and bit for each welder's error input and select **[Apply]**. For example, `6.1` means `FB6.1`. Check the controller's FB allocation and the welder's signal settings for the actual address. Leave the address blank for any welder you do not want to monitor.
+4. Check the applied address and `ON`/`OFF` state at the top of the history screen. If the state is `Pending` or `Unknown`, check the FB allocation, DeviceNet node status, and welder settings. If only some addresses were applied, check the entries that show errors.
 
-   - Code: The source welder number and the destination welder number are the same.
-   - Description: This error occurs in Data Copy when the same welder number is entered for both the source and destination.
+<p align="center"><img src="../../_assets/6_spotpak_fault_settings_eng.png" width="70%" alt="Error signal address settings"></p>
 
-<br>
+#### Review error history
 
-   - Code: Class information was not saved correctly.
-   - Description: A problem has occurred with the class-related information in the characteristic data.
-Please update the characteristic data through Data Management  --> Import Characteristic Data.
+- SPOTPAK records an error when a monitored input changes from `OFF` to `ON`. An input already `ON` when monitoring starts is not recorded as a new error. Short or closely spaced signals can be missed.
+- The latest 30 entries appear newest first and show the **time, welder number, code, and message**. Timestamps use the **main controller's local time**.
+- Error descriptions come from the stored spec file. If the code cannot be read, the Code column shows `—` and the Message column shows why.
+- SPOTPAK issues the N166 notice after saving the entry. The history entry can still be saved even if the notice does not appear. This notice does not replace the existing error-stop function.
 
-<br>
+<p align="center"><img src="../../_assets/6_spotpak_fault_history_eng.png" width="70%" alt="Welder error history screen"></p>
 
-   - Code: Error information was not saved correctly.
-   - Description: A problem has occurred in the welder-error-related information within the characteristic data.
-Please update the characteristic data through Data Management  --> Import Characteristic Data.
+[__SOURCE](6-spotpak/6-3-spotpak-error/2-error-messages.md)
+### 6.3.2 Error Messages and Troubleshooting
 
-<br>
+These are examples of messages shown during SPOTPAK operations. They are distinct from the welder codes shown in **[Error History]**. Message wording may vary by software version.
 
- - Code: Data transmission between the main board and the T/P has failed.
- - Description: This error appears when a communication fault occurs while writing or retrieving welder data.
-Please check the connection status between the controller and the T/P.
+| Category | Example message or symptom | What to check or do |
+| --- | --- | --- |
+| Spec file | The spec file contains an error, or class or error information was not saved correctly. | Verify the welder number. Fetch its spec file again from **[Data Management → Spec file fetch]**. |
+| Input value | The value is outside the allowed range. | Check the displayed range, unit, decimal precision, and schedule number. |
+| Copy destination | The source and destination welder numbers are the same. | Select different numbers for a live welder-to-welder copy. To restore a backup to the same number, select **[To use the stored data]**. |
+| Copy compatibility | Welder versions do not match. | Check the source and destination welder versions, the saved data, and the destination spec file. Do not use an incompatible file. |
+| Backup data | The welder data file cannot be read, or a backup value is outside the allowed range. | Check that the backup for the specified welder exists and is compatible with the destination. Do not restore a damaged file or one that failed validation. |
+| Save | The spec file or welder data could not be saved. | Check available storage and file status on the **main controller**. |
+| Controller connection | Data transfer between the main controller and TP failed. | Check the connection between the main controller and TP. |
+| Welder communication | The welder is not connected or did not respond to a read. | Check welder power, the DeviceNet connection, and node status. An online welder may still fail to respond to an individual read. |
+| Timeout | The request timed out. | Check the operation status and the connections between the controller, TP, and welder. Do not repeat the same write until you know its outcome. |
+| Copy failure | The copy did not complete. | Check the reported cause. If writing had already started, some values may have changed. Read back the destination values before retrying. |
 
-<br>
-
-  -  Code: The welder is not connected.
-  -  Description: The welder with the specified number is not properly connected via DeviceNet.
-Please check the connection status.
-
-<br>
-
-  -  Code: Copy operation failed.
-  -  Description: Data copying between welders was not completed successfully.
-Please verify the welder's network and communication status, then try again.
-
-<br>
-
- - Code: There is an error in the welder data file.
- - Description: A problem occurred while loading the welder data file.
-Please check whether the file exists and verify the integrity of the data.
-
-<br>
-
-  - Code: Characteristic data was not saved correctly.
-  - Description: An error occurred while saving the characteristic data file.
-Please check that sufficient storage space is available on the T/P, then try again.
-<br>
-
-  - Code: Failed to save data.
-  - Description: An error occurred during the data saving process.
-Please ensure that there is enough storage space on the T/P and try again.
-
-<br>
-
-   - Code: Welder versions do not match.
-   - Description: The versions of the welders involved in the data copy operation do not match, so the copy cannot be performed.
-Please check whether the file version or the welder version has been changed.
-
-<br>
-
-   - Code: Timeout occurred.
-   - Description: This occurs when communication between the main board and the T/P is unstable, or when the controller's processing time is excessively long.
-Please try again.
-<br>
-
-   - Code: Data contains errors.
-   - Description: Some values in the backed-up data file fall outside the valid range.
+If the problem recurs, record the **operation, welder number, time, message, and any displayed code** and report them to support.
 
 [__SOURCE](7-faq.md)
 # 7. Frequently Asked Questions

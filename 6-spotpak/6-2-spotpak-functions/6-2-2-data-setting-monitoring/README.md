@@ -1,5 +1,7 @@
-﻿#### 6.2.2 Data Setup/Monitoring
+### 6.2.2 Data Setting/Monitoring
 
-**Last welding info** is a read-only view of the welder's latest welding results. Select welder 1–4 from the list above the table to view its items, values, and units. The available items depend on the welder and its specification.
+Use this menu to edit welder settings or view welder data.
 
-<p align="center"><img src="../../../_assets/6_spotpak_lastweld_eng.png" width="70%" alt="Last welding info screen"></p>
+- **Program:** View or edit common and schedule-specific settings, and write a selected value to multiple schedules.
+- **Monitoring:** View welder monitor data.
+- **Last welding info:** View the welder's latest welding results.
